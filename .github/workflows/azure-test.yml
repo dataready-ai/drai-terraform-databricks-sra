@@ -10,6 +10,10 @@ on:
     paths:
       - 'azure/tf/**'
       - '.github/workflows/azure-test.yml'
+# Least privilege for the job token; a job that needs more grants it itself (nexa-ci#79).
+permissions:
+  contents: read
+
 jobs:
   test-azure:
     uses: ./.github/workflows/terraform-ruw.yml

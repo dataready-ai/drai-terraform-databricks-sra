@@ -1,5 +1,9 @@
 name: Docs test deployment
 
+# Least privilege for the job token; a job that needs more grants it itself (nexa-ci#79).
+permissions:
+  contents: read
+
 defaults:
   run:
     working-directory: 'docs/sra'

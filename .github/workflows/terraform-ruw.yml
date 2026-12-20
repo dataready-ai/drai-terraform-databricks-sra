@@ -73,6 +73,10 @@ on:
         required: false
         description: Additional arguments to pass to the terraform test command e.g. "-var 'foo=bar' -filter=tests/mock_plan.tftest.hcl"
 
+# Least privilege for the job token; a job that needs more grants it itself (nexa-ci#79).
+permissions:
+  contents: read
+
 jobs:
   # TFLint Job
   tflint:
