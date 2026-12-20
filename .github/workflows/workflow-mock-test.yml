@@ -12,6 +12,10 @@ on:
       - '.workflow-mock/**'
       - '.github/workflows/workflow-mock-test.yml'
       - '.github/workflows/terraform-ruw.yml'
+# Least privilege for the job token; a job that needs more grants it itself (nexa-ci#79).
+permissions:
+  contents: read
+
 jobs:
   workflow-mock-test:
     uses: ./.github/workflows/terraform-ruw.yml
